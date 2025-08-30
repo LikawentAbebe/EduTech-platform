@@ -1,0 +1,823 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduTech Learning Platform</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #4F46E5;
+            --secondary: #EC4899;
+            --accent: #06B6D4;
+            --success: #10B981;
+            --warning: #F59E0B;
+            --danger: #EF4444;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        
+        .gradient-text {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+        
+        .animate-fade-in {
+            opacity: 0;
+            animation: fadeIn 0.8s forwards;
+        }
+        
+        @keyframes fadeIn {
+            to {
+                opacity: 1;
+            }
+        }
+        
+        .animate-slide-up {
+            opacity: 0;
+            transform: translateY(30px);
+            animation: slideUp 0.8s forwards;
+        }
+        
+        @keyframes slideUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .animate-grow {
+            animation: grow 0.6s ease-out;
+        }
+        
+        @keyframes grow {
+            0% { transform: scale(0.8); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        
+        .progress-bar {
+            height: 8px;
+            border-radius: 4px;
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+        }
+        
+        .code-block {
+            background: #1E293B;
+            color: #E2E8F0;
+            border-radius: 0.5rem;
+            padding: 1rem;
+            font-family: 'Courier New', monospace;
+            white-space: pre-wrap;
+            overflow-x: auto;
+        }
+        
+        .tab-active {
+            background: var(--primary);
+            color: white;
+        }
+        
+        .quiz-option:hover {
+            background: #F1F5F9;
+        }
+        
+        .quiz-option.selected {
+            background: var(--primary);
+            color: white;
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Navigation -->
+    <nav class="bg-white shadow-sm sticky top-0 z-50">
+        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <div class="flex items-center space-x-2">
+                <i class="fas fa-graduation-cap text-2xl text-indigo-600"></i>
+                <span class="text-xl font-bold text-indigo-600">EduTech</span>
+            </div>
+            <div class="hidden md:flex space-x-8">
+                <a href="#home" class="text-gray-700 hover:text-indigo-600 transition-colors">Home</a>
+                <a href="#courses" class="text-gray-700 hover:text-indigo-600 transition-colors">Courses</a>
+                <a href="#resources" class="text-gray-700 hover:text-indigo-600 transition-colors">Resources</a>
+                <a href="#community" class="text-gray-700 hover:text-indigo-600 transition-colors">Community</a>
+                <a href="#instructor" class="text-gray-700 hover:text-indigo-600 transition-colors">For Instructors</a>
+            </div>
+            <div class="flex items-center space-x-4">
+                <button class="bg-indigo-600 text-white px-4 py-2 rounded-lg hover:bg-indigo-700 transition-colors">Login</button>
+                <button class="text-gray-700 hover:text-indigo-600 transition-colors md:hidden">
+                    <i class="fas fa-bars text-xl"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="bg-gradient-to-br from-indigo-50 to-pink-50 py-20">
+        <div class="container mx-auto px-6 text-center">
+            <div class="mb-8 animate-fade-in">
+                <i class="fas fa-code text-6xl text-indigo-600 mb-4"></i>
+                <h1 class="text-5xl md:text-6xl font-bold mb-6 gradient-text">Master Web Development</h1>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+                    Learn modern web technologies through interactive lessons, hands-on projects, and real-world examples. 
+                    Build your portfolio while mastering HTML, CSS, JavaScript, React, and more.
+                </p>
+            </div>
+            <div class="flex flex-col sm:flex-row justify-center space-y-4 sm:space-y-0 sm:space-x-4">
+                <button class="bg-indigo-600 text-white px-8 py-3 rounded-lg font-semibold hover:bg-indigo-700 transition-colors animate-grow">
+                    Get Started
+                </button>
+                <button class="border border-indigo-600 text-indigo-600 px-8 py-3 rounded-lg font-semibold hover:bg-indigo-50 transition-colors animate-grow" style="animation-delay: 0.2s;">
+                    View Courses
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Course Catalog -->
+    <section id="courses" class="py-16">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-12 animate-fade-in">
+                <h2 class="text-4xl font-bold mb-4">Course Catalog</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">
+                    Choose from our comprehensive courses designed to take you from beginner to professional level.
+                </p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Course Card 1 -->
+                <div class="bg-white rounded-xl shadow-md overflow-hidden card-hover">
+                    <div class="relative h-48 overflow-hidden">
+                        <img src="https://picsum.photos/seed/html-course/400/240.jpg" alt="HTML & CSS Fundamentals" class="w-full h-full object-cover">
+                        <div class="absolute top-4 right-4 bg-green-500 text-white text-xs font-semibold px-2 py-1 rounded-full">
+                            Beginner
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center mb-3">
+                            <i class="fas fa-laptop-code text-indigo-600 mr-2"></i>
+                            <h3 class="text-xl font-semibold">HTML & CSS Fundamentals</h3>
+                        </div>
+                        <p class="text-gray-600 mb-4">Learn the building blocks of web development with semantic HTML and modern CSS techniques.</p>
+                        <div class="flex justify-between items-center">
+                            <div class="flex items-center">
+                                <i class="fas fa-clock text-gray-500 mr-1"></i>
+                                <span class="text-sm text-gray-500">24 hours</span>
+                            </div>
+                            <button class="bg-indigo-600 text-white px-4 py-2 rounded-lg text-sm font-medium hover:bg-indigo-700 transition-colors">
+                                Enroll Now
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Course Card 2 -->
+                <div class="bg-white rounded-xl shadow-md overflow-hidden card-hover">
+                    <div class="relative h-48 overflow-hidden">
+                        <img src="https://picsum.photos/seed/javascript-course/400/240.jpg" alt="JavaScript Essentials" class="w-full h-full object-cover">
+                        <div class="absolute top-4 right-4 bg-orange-500 text-white text-xs font-semibold px-2 py-1 rounded-full">
+                            Intermediate
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center mb-3">
+                            <i class="fab fa-js-square text-yellow-500 mr-2"></i>
+                            <h3 class="text-xl font-semibold">JavaScript Essentials</h3>
+                        </div>
+                        <p class="text-gray-600 mb-4">Master JavaScript programming concepts including functions, objects, DOM manipulation, and ES6 features.</p>
+                        <div class="flex justify-between items-center">
+                            <div class="flex items-center">
+                                <i class="fas fa-clock text-gray-500 mr-1"></i>
+                                <span class="text-sm text-gray-500">32 hours</span>
+                            </div>
+                            <button class="bg-indigo-600 text-white px-4 py-2 rounded-lg text-sm font-medium hover:bg-indigo-700 transition-colors">
+                                Enroll Now
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Course Card 3 -->
+                <div class="bg-white rounded-xl shadow-md overflow-hidden card-hover">
+                    <div class="relative h-48 overflow-hidden">
+                        <img src="https://picsum.photos/seed/react-course/400/240.jpg" alt="React Development" class="w-full h-full object-cover">
+                        <div class="absolute top-4 right-4 bg-red-500 text-white text-xs font-semibold px-2 py-1 rounded-full">
+                            Advanced
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center mb-3">
+                            <i class="fab fa-react text-blue-500 mr-2"></i>
+                            <h3 class="text-xl font-semibold">React Development</h3>
+                        </div>
+                        <p class="text-gray-600 mb-4">Build dynamic single-page applications using React hooks, state management, and component architecture.</p>
+                        <div class="flex justify-between items-center">
+                            <div class="flex items-center">
+                                <i class="fas fa-clock text-gray-500 mr-1"></i>
+                                <span class="text-sm text-gray-500">40 hours</span>
+                            </div>
+                            <button class="bg-indigo-600 text-white px-4 py-2 rounded-lg text-sm font-medium hover:bg-indigo-700 transition-colors">
+                                Enroll Now
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Course Card 4 -->
+                <div class="bg-white rounded-xl shadow-md overflow-hidden card-hover">
+                    <div class="relative h-48 overflow-hidden">
+                        <img src="https://picsum.photos/seed/nodejs-course/400/240.jpg" alt="Node.js Backend" class="w-full h-full object-cover">
+                        <div class="absolute top-4 right-4 bg-purple-500 text-white text-xs font-semibold px-2 py-1 rounded-full">
+                            Intermediate
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center mb-3">
+                            <i class="fab fa-node-js text-green-600 mr-2"></i>
+                            <h3 class="text-xl font-semibold">Node.js Backend</h3>
+                        </div>
+                        <p class="text-gray-600 mb-4">Create server-side applications with Node.js, Express, MongoDB, and RESTful API development.</p>
+                        <div class="flex justify-between items-center">
+                            <div class="flex items-center">
+                                <i class="fas fa-clock text-gray-500 mr-1"></i>
+                                <span class="text-sm text-gray-500">36 hours</span>
+                            </div>
+                            <button class="bg-indigo-600 text-white px-4 py-2 rounded-lg text-sm font-medium hover:bg-indigo-700 transition-colors">
+                                Enroll Now
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Course Card 5 -->
+                <div class="bg-white rounded-xl shadow-md overflow-hidden card-hover">
+                    <div class="relative h-48 overflow-hidden">
+                        <img src="https://picsum.photos/seed/vue-course/400/240.jpg" alt="Vue.js Framework" class="w-full h-full object-cover">
+                        <div class="absolute top-4 right-4 bg-teal-500 text-white text-xs font-semibold px-2 py-1 rounded-full">
+                            Intermediate
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center mb-3">
+                            <i class="fab fa-vuejs text-green-600 mr-2"></i>
+                            <h3 class="text-xl font-semibold">Vue.js Framework</h3>
+                        </div>
+                        <p class="text-gray-600 mb-4">Develop modern web applications with Vue.js, Vuex state management, and Vue Router.</p>
+                        <div class="flex justify-between items-center">
+                            <div class="flex items-center">
+                                <i class="fas fa-clock text-gray-500 mr-1"></i>
+                                <span class="text-sm text-gray-500">28 hours</span>
+                            </div>
+                            <button class="bg-indigo-600 text-white px-4 py-2 rounded-lg text-sm font-medium hover:bg-indigo-700 transition-colors">
+                                Enroll Now
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Course Card 6 -->
+                <div class="bg-white rounded-xl shadow-md overflow-hidden card-hover">
+                    <div class="relative h-48 overflow-hidden">
+                        <img src="https://picsum.photos/seed/mobile-course/400/240.jpg" alt="Mobile Development" class="w-full h-full object-cover">
+                        <div class="absolute top-4 right-4 bg-pink-500 text-white text-xs font-semibold px-2 py-1 rounded-full">
+                            Advanced
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center mb-3">
+                            <i class="fas fa-mobile-alt text-blue-600 mr-2"></i>
+                            <h3 class="text-xl font-semibold">Mobile Development</h3>
+                        </div>
+                        <p class="text-gray-600 mb-4">Build native mobile apps for iOS and Android using React Native and Flutter frameworks.</p>
+                        <div class="flex justify-between items-center">
+                            <div class="flex items-center">
+                                <i class="fas fa-clock text-gray-500 mr-1"></i>
+                                <span class="text-sm text-gray-500">48 hours</span>
+                            </div>
+                            <button class="bg-indigo-600 text-white px-4 py-2 rounded-lg text-sm font-medium hover:bg-indigo-700 transition-colors">
+                                Enroll Now
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Interactive Code Editor Demo -->
+    <section class="py-16 bg-gray-100">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-12 animate-fade-in">
+                <h2 class="text-4xl font-bold mb-4">Live Code Playground</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">
+                    Practice coding in real-time with our interactive editor. See immediate results and get instant feedback.
+                </p>
+            </div>
+            
+            <div class="bg-white rounded-xl shadow-lg overflow-hidden">
+                <div class="flex">
+                    <!-- Code Editor -->
+                    <div class="w-1/2 p-6 border-r border-gray-200">
+                        <div class="flex justify-between items-center mb-4">
+                            <h3 class="text-lg font-semibold">index.html</h3>
+                            <div class="flex space-x-2">
+                                <button class="text-gray-500 hover:text-indigo-600 transition-colors">
+                                    <i class="far fa-copy"></i>
+                                </button>
+                                <button class="text-gray-500 hover:text-indigo-600 transition-colors">
+                                    <i class="fas fa-play"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="code-block h-64 overflow-y-auto">
+&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;
+    &lt;title&gt;My First Page&lt;/title&gt;
+    &lt;style&gt;
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+        }
+        h1 {
+            color: indigo;
+        }
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;h1&gt;Hello World!&lt;/h1&gt;
+    &lt;p&gt;Welcome to my first webpage.&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+                        </div>
+                    </div>
+                    
+                    <!-- Live Preview -->
+                    <div class="w-1/2 p-6">
+                        <div class="flex justify-between items-center mb-4">
+                            <h3 class="text-lg font-semibold">Preview</h3>
+                            <select class="text-sm border border-gray-300 rounded px-2 py-1">
+                                <option>Chrome</option>
+                                <option>Firefox</option>
+                                <option>Safari</option>
+                            </select>
+                        </div>
+                        <div class="border border-gray-200 rounded-lg p-4 min-h-[256px] bg-white">
+                            <h1 style="color: indigo;">Hello World!</h1>
+                            <p>Welcome to my first webpage.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Quiz Section -->
+    <section class="py-16">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-12 animate-fade-in">
+                <h2 class="text-4xl font-bold mb-4">Interactive Quiz</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">
+                    Test your knowledge with our interactive quizzes. Get instant feedback and track your progress.
+                </p>
+            </div>
+            
+            <div class="max-w-3xl mx-auto bg-white rounded-xl shadow-lg p-8">
+                <div class="mb-8">
+                    <div class="flex justify-between items-center mb-6">
+                        <h3 class="text-xl font-semibold">Question 1 of 5</h3>
+                        <div class="flex space-x-2">
+                            <div class="w-8 h-2 bg-gray-200 rounded-full">
+                                <div class="w-3 h-2 bg-indigo-600 rounded-full"></div>
+                            </div>
+                            <div class="w-8 h-2 bg-gray-200 rounded-full">
+                                <div class="w-0 h-2 bg-indigo-600 rounded-full"></div>
+                            </div>
+                            <div class="w-8 h-2 bg-gray-200 rounded-full">
+                                <div class="w-0 h-2 bg-indigo-600 rounded-full"></div>
+                            </div>
+                            <div class="w-8 h-2 bg-gray-200 rounded-full">
+                                <div class="w-0 h-2 bg-indigo-600 rounded-full"></div>
+                            </div>
+                            <div class="w-8 h-2 bg-gray-200 rounded-full">
+                                <div class="w-0 h-2 bg-indigo-600 rounded-full"></div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <p class="text-lg font-medium mb-6">Which HTML tag is used to define a hyperlink?</p>
+                    
+                    <div class="space-y-3">
+                        <div class="quiz-option p-4 border border-gray-200 rounded-lg cursor-pointer hover:bg-gray-50 transition-colors" data-correct="false">
+                            <label class="flex items-center cursor-pointer">
+                                <input type="radio" name="answer" class="mr-3" value="a">
+                                <span>&lt;a&gt;</span>
+                            </label>
+                        </div>
+                        
+                        <div class="quiz-option p-4 border border-gray-200 rounded-lg cursor-pointer hover:bg-gray-50 transition-colors" data-correct="true">
+                            <label class="flex items-center cursor-pointer">
+                                <input type="radio" name="answer" class="mr-3" value="b">
+                                <span>&lt;link&gt;</span>
+                            </label>
+                        </div>
+                        
+                        <div class="quiz-option p-4 border border-gray-200 rounded-lg cursor-pointer hover:bg-gray-50 transition-colors" data-correct="false">
+                            <label class="flex items-center cursor-pointer">
+                                <input type="radio" name="answer" class="mr-3" value="c">
+                                <span>&lt;href&gt;</span>
+                            </label>
+                        </div>
+                        
+                        <div class="quiz-option p-4 border border-gray-200 rounded-lg cursor-pointer hover:bg-gray-50 transition-colors" data-correct="false">
+                            <label class="flex items-center cursor-pointer">
+                                <input type="radio" name="answer" class="mr-3" value="d">
+                                <span>&lt;hyperlink&gt;</span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="flex justify-end">
+                    <button class="bg-indigo-600 text-white px-6 py-3 rounded-lg font-semibold hover:bg-indigo-700 transition-colors">
+                        Next Question
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Resources Section -->
+    <section id="resources" class="py-16 bg-gray-50">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-12 animate-fade-in">
+                <h2 class="text-4xl font-bold mb-4">Learning Resources</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">
+                    Access curated learning materials, cheat sheets, and reference guides to enhance your skills.
+                </p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Resource Card 1 -->
+                <div class="bg-white rounded-xl shadow-md overflow-hidden card-hover">
+                    <div class="p-6">
+                        <div class="flex items-center mb-4">
+                            <i class="fas fa-file-pdf text-red-500 text-2xl mr-4"></i>
+                            <div>
+                                <h3 class="text-lg font-semibold">CSS Cheat Sheet</h3>
+                                <p class="text-gray-600 text-sm">Essential CSS properties and values for quick reference</p>
+                            </div>
+                        </div>
+                        <p class="text-gray-600 mb-4">Download this comprehensive PDF guide covering all major CSS properties, selectors, and layout techniques.</p>
+                        <button class="text-indigo-600 font-medium hover:text-indigo-800 transition-colors flex items-center">
+                            Download PDF
+                            <i class="fas fa-download ml-2"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Resource Card 2 -->
+                <div class="bg-white rounded-xl shadow-md overflow-hidden card-hover">
+                    <div class="p-6">
+                        <div class="flex items-center mb-4">
+                            <i class="fas fa-code text-green-500 text-2xl mr-4"></i>
+                            <div>
+                                <h3 class="text-lg font-semibold">JavaScript Reference Guide</h3>
+                                <p class="text-gray-600 text-sm">Complete documentation for JavaScript methods and syntax</p>
+                            </div>
+                        </div>
+                        <p class="text-gray-600 mb-4">Access our interactive JavaScript reference guide with examples for all core language features.</p>
+                        <button class="text-indigo-600 font-medium hover:text-indigo-800 transition-colors flex items-center">
+                            Open Guide
+                            <i class="fas fa-external-link-alt ml-2"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Resource Card 3 -->
+                <div class="bg-white rounded-xl shadow-md overflow-hidden card-hover">
+                    <div class="p-6">
+                        <div class="flex items-center mb-4">
+                            <i class="fas fa-database text-blue-500 text-2xl mr-4"></i>
+                            <div>
+                                <h3 class="text-lg font-semibold">Database Design Patterns</h3>
+                                <p class="text-gray-600 text-sm">Common database schemas and query patterns</p>
+                            </div>
+                        </div>
+                        <p class="text-gray-600 mb-4">Learn proven database design patterns for efficient data storage and retrieval in various applications.</p>
+                        <button class="text-indigo-600 font-medium hover:text-indigo-800 transition-colors flex items-center">
+                            View Patterns
+                            <i class="fas fa-eye ml-2"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Resource Card 4 -->
+                <div class="bg-white rounded-xl shadow-md overflow-hidden card-hover">
+                    <div class="p-6">
+                        <div class="flex items-center mb-4">
+                            <i class="fas fa-terminal text-purple-500 text-2xl mr-4"></i>
+                            <div>
+                                <h3 class="text-lg font-semibold">Command Line Cheatsheet</h3>
+                                <p class="text-gray-600 text-sm">Essential terminal commands for web developers</p>
+                            </div>
+                        </div>
+                        <p class="text-gray-600 mb-4">Quick reference for common Git, npm, and system commands used in daily development workflows.</p>
+                        <button class="text-indigo-600 font-medium hover:text-indigo-800 transition-colors flex items-center">
+                            Download Cheatsheet
+                            <i class="fas fa-download ml-2"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Resource Card 5 -->
+                <div class="bg-white rounded-xl shadow-md overflow-hidden card-hover">
+                    <div class="p-6">
+                        <div class="flex items-center mb-4">
+                            <i class="fas fa-palette text-pink-500 text-2xl mr-4"></i>
+                            <div>
+                                <h3 class="text-lg font-semibold">Color Palette Generator</h3>
+                                <p class="text-gray-600 text-sm">Tools for creating harmonious color schemes</p>
+                            </div>
+                        </div>
+                        <p class="text-gray-600 mb-4">Generate perfect color palettes for your projects using these recommended tools and resources.</p>
+                        <button class="text-indigo-600 font-medium hover:text-indigo-800 transition-colors flex items-center">
+                            Explore Tools
+                            <i class="fas fa-tools ml-2"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Resource Card 6 -->
+                <div class="bg-whiterounded-xl shadow-md overflow-hidden card-hover">
+                    <div class="p-6">
+                        <div class="flex items-center mb-4">
+                            <i class="fas fa-mobile-alt text-indigo-500 text-2xl mr-4"></i>
+                            <div>
+                                <h3 class="text-lg font-semibold">Responsive Design Guide</h3>
+                                <p class="text-gray-600 text-sm">Best practices for mobile-first responsive design</p>
+                            </div>
+                        </div>
+                        <p class="text-gray-600 mb-4">Comprehensive guide to implementing responsive layouts that work seamlessly across all devices.</p>
+                        <button class="text-indigo-600 font-medium hover:text-indigo-800 transition-colors flex items-center">
+                            Read Guide
+                            <i class="fas fa-book-open ml-2"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Community Section -->
+    <section id="community" class="py-16">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-12 animate-fade-in">
+                <h2 class="text-4xl font-bold mb-4">Join Our Community</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">
+                    Connect with fellow learners, share projects, ask questions, and collaborate on exciting new ideas.
+                </p>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="bg-white rounded-xl shadow-md p-8 text-center card-hover">
+                    <div class="text-5xl text-indigo-600 mb-4">
+                        <i class="fas fa-comments"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-4">Discussion Forums</h3>
+                    <p class="text-gray-600 mb-6">Join topic-based discussions, ask questions, and get help from instructors and peers.</p>
+                    <button class="bg-indigo-600 text-white px-6 py-3 rounded-lg font-medium hover:bg-indigo-700 transition-colors">
+                        Join Forum
+                    </button>
+                </div>
+                
+                <div class="bg-white rounded-xl shadow-md p-8 text-center card-hover">
+                    <div class="text-5xl text-indigo-600 mb-4">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-4">Study Groups</h3>
+                    <p class="text-gray-600 mb-6">Form or join study groups to learn together, work on projects collaboratively, and stay motivated.</p>
+                    <button class="bg-indigo-600 text-white px-6 py-3 rounded-lg font-medium hover:bg-indigo-700 transition-colors">
+                        Find Groups
+                    </button>
+                </div>
+                
+                <div class="bg-white rounded-xl shadow-md p-8 text-center card-hover">
+                    <div class="text-5xl text-indigo-600 mb-4">
+                        <i class="fas fa-trophy"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-4">Code Challenges</h3>
+                    <p class="text-gray-600 mb-6">Participate in weekly code challenges, compete with others, and build your portfolio with practical problems.</p>
+                    <button class="bg-indigo-600 text-white px-6 py-3 rounded-lg font-medium hover:bg-indigo-700 transition-colors">
+                        Start Challenge
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Instructor Section -->
+    <section id="instructor" class="py-16 bg-gray-50">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-12 animate-fade-in">
+                <h2 class="text-4xl font-bold mb-4">For Instructors</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">
+                    Create engaging courses, manage students, and track progress with our powerful teaching tools.
+                </p>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="bg-white rounded-xl shadow-md p-8 card-hover">
+                    <div class="flex items-center mb-4">
+                        <i class="fas fa-chalkboard-teacher text-indigo-600 text-2xl mr-4"></i>
+                        <h3 class="text-xl font-semibold">Course Creation</h3>
+                    </div>
+                    <p class="text-gray-600 mb-6">Easily create and organize course content with our intuitive interface. Add videos, quizzes, and assignments with just a few clicks.</p>
+                    <ul class="space-y-2 mb-6">
+                        <li class="flex items-center">
+                            <i class="fas fa-check-circle text-green-500 mr-2"></i>
+                            <span>Drag-and-drop content builder</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check-circle text-green-500 mr-2"></i>
+                            <span>Video hosting and embedding</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check-circle text-green-500 mr-2"></i>
+                            <span>Automated quiz grading</span>
+                        </li>
+                    </ul>
+                    <button class="w-full bg-indigo-600 text-white py-3 rounded-lg font-medium hover:bg-indigo-700 transition-colors">
+                        Create Course
+                    </button>
+                </div>
+                
+                <div class="bg-white rounded-xl shadow-md p-8 card-hover">
+                    <div class="flex items-center mb-4">
+                        <i class="fas fa-chart-line text-indigo-600 text-2xl mr-4"></i>
+                        <h3 class="text-xl font-semibold">Student Analytics</h3>
+                    </div>
+                    <p class="text-gray-600 mb-6">Track student progress, identify areas where they need help, and measure course effectiveness with detailed analytics.</p>
+                    <ul class="space-y-2 mb-6">
+                        <li class="flex items-center">
+                            <i class="fas fa-check-circle text-green-500 mr-2"></i>
+                            <span>Progress tracking dashboard</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check-circle text-green-500 mr-2"></i>
+                            <span>Performance metrics and reports</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check-circle text-green-500 mr-2"></i>
+                            <span>Individual student insights</span>
+                        </li>
+                    </ul>
+                    <button class="w-full bg-indigo-600 text-white py-3 rounded-lg font-medium hover:bg-indigo-700 transition-colors">
+                        View Analytics
+                    </button>
+                </div>
+                
+                <div class="bg-white rounded-xl shadow-md p-8 card-hover">
+                    <div class="flex items-center mb-4">
+                        <i class="fas fa-users text-indigo-600 text-2xl mr-4"></i>
+                        <h3 class="text-xl font-semibold">Classroom Management</h3>
+                    </div>
+                    <p class="text-gray-600 mb-6">Manage your classroom efficiently with tools for communication, assignment distribution, and student interaction.</p>
+                    <ul class="space-y-2 mb-6">
+                        <li class="flex items-center">
+                            <i class="fas fa-check-circle text-green-500 mr-2"></i>
+                            <span>Assignment calendar and deadlines</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check-circle text-green-500 mr-2"></i>
+                            <span>Gradebook and feedback system</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check-circle text-green-500 mr-2"></i>
+                            <span>Communication channels</span>
+                        </li>
+                    </ul>
+                    <button class="w-full bg-indigo-600 text-white py-3 rounded-lg font-medium hover:bg-indigo-700 transition-colors">
+                        Manage Class
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-12">
+        <div class="container mx-auto px-6">
+            <div class="grid md:grid-cols-4 gap-8 mb-8">
+                <div>
+                    <div class="flex items-center mb-4">
+                        <i class="fas fa-graduation-cap text-2xl text-indigo-400 mr-2"></i>
+                        <span class="text-xl font-bold text-indigo-400">EduTech</span>
+                    </div>
+                    <p class="text-gray-400 mb-4">Empowering the next generation of web developers through innovative online education.</p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-gray-400 hover:text-indigo-400 transition-colors spin-hover">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-indigo-400 transition-colors spin-hover">
+                            <i class="fab fa-facebook"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-indigo-400 transition-colors spin-hover">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-indigo-400 transition-colors spin-hover">
+                            <i class="fab fa-linkedin"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h3 class="text-lg font-semibold mb-4">Courses</h3>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="#" class="hover:text-indigo-400 transition-colors">Web Development</a></li>
+                        <li><a href="#" class="hover:text-indigo-400 transition-colors">JavaScript</a></li>
+                        <li><a href="#" class="hover:text-indigo-400 transition-colors">React</a></li>
+                        <li><a href="#" class="hover:text-indigo-400 transition-colors">Node.js</a></li>
+                        <li><a href="#" class="hover:text-indigo-400 transition-colors">Mobile Apps</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3 class="text-lg font-semibold mb-4">Resources</h3>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="#" class="hover:text-indigo-400 transition-colors">Documentation</a></li>
+                        <li><a href="#" class="hover:text-indigo-400 transition-colors">Tutorials</a></li>
+                        <li><a href="#" class="hover:text-indigo-400 transition-colors">Blog</a></li>
+                        <li><a href="#" class="hover:text-indigo-400 transition-colors">Community</a></li>
+                        <li><a href="#" class="hover:text-indigo-400 transition-colors">Support</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3 class="text-lg font-semibold mb-4">Contact</h3>
+                    <ul class="space-y-2 text-gray-400">
+                        <li class="flex items-center">
+                            <i class="fas fa-envelope mr-2"></i>
+                            <span>info@edutech.com</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-phone mr-2"></i>
+                            <span>+1 (555) 123-4567</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-map-marker-alt mr-2"></i>
+                            <span>New York, NY 10001</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="pt-8 border-t border-gray-800 text-center text-gray-500">
+                <p>&copy; 2023 EduTech Learning Platform. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Intersection Observer for animations
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('animate-fade-in');
+                }
+            });
+        }, {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        });
+
+        // Observe elements for animations
+        document.querySelectorAll('.animate-fade-in').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+</body>
+</html>
